@@ -16,12 +16,17 @@ shipped inside the `v0.3.0` tag. They were always unreleased work, and under car
 rule stated above a breaking change is the minor position, so they belong to 0.4.0 (#23).
 0.3.0 itself has no section here, which is the same policy as every release before it.
 
-## [Unreleased]
+## [0.4.3] — 2026-12-23
 
 ### Added
 
 - Each release archive comes with a keyless cosign signature bundle
   (`<archive>.sigstore.json`), and each release with a `SHA256SUMS` over all archives.
+
+### Security
+
+- Released binaries and images are built with `serde_json` 1.0.157, which clears
+  RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659. No API change.
 
 ## [0.4.2] — 2026-10-24
 
