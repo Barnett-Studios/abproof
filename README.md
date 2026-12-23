@@ -134,8 +134,9 @@ and found none". abproof reports such a run as `UNDERPOWERED` with its own exit 
 The guard is deliberately **direction-blind**: a battery with no power to detect a regression
 did not establish its absence just because the point estimate happened to improve. Every
 result carries `n_discordant` and `min_attainable_p` so the power denominator is never hidden
-— that is how underpowered nulls get misread as evidence of no effect. Power comes from more
-*discordant* nodes, not more reps on nodes whose arms already agree.
+— that is how underpowered nulls get misread as evidence of no effect. The node
+is the unit of replication, so power comes from a **larger battery** with more *discordant* nodes;
+`reps` only sharpen each node's rate.
 
 abproof is deliberately **fail-loud**, not fail-open: an offline oracle that silently returned a
 green verdict on a broken run would be worse than useless. (It still stays out of the way —
