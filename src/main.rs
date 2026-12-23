@@ -9,7 +9,7 @@ use std::path::PathBuf;
 
 const USAGE: &str = "usage: abproof run <manifest.yaml> \
 [--dry-run | --confirm] [--out <path>] [--max-cost <usd>] [--max-calls <n>]\n\
-       abproof run-json   (ADR-0052 envelope: request on stdin, response on stdout;\n\
+       abproof run-json   (JSON envelope: request on stdin, response on stdout;\n\
                            exits 0 always — outcome is in the envelope's status;\n\
                            executes only with confirm:true, else projects)";
 
