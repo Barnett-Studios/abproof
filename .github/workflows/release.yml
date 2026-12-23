@@ -233,6 +233,12 @@ jobs:
           DIGEST: ${{ steps.build.outputs.digest }}
         run: cosign sign --yes "${IMAGE}@${DIGEST}"
 
+  smoke-image:
+    needs: docker
+    uses: ./.github/workflows/published-image.yml
+    with:
+      tag: ${{ github.ref_name }}
+
   publish:
     needs: release
     if: ${{ !contains(github.ref_name, '-') }}   # skip crates.io on prerelease tags

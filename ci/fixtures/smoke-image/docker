@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Stand-in docker for ci/smoke-image-test.sh. MODE is one of:
+#   good    answers as CONTRACT.md promises
+#   old     an unknown subcommand prints usage and exits 0
+#   zero    an unknown subcommand is named on stderr, but the exit code is 0
+#   silent  refuses without a reason
+#   stdout  refuses, and writes to stdout too
+#   down    no daemon
+#   nopull  no such tag
+if [ "$1" = pull ]; then [ "$MODE" != nopull ]; exit; fi
+[ "$MODE" != down ] || { echo "Cannot connect to the Docker daemon" >&2; exit 125; }
+shift 5
+case "${1-}" in
+  '') echo "usage: abproof run <manifest.yaml>"; exit 0 ;;
+  run) echo "run: missing <manifest.yaml>" >&2; exit 64 ;;
+esac
+case $MODE in
+  old) echo "usage: abproof run <manifest.yaml>"; exit 0 ;;
+  silent) exit 64 ;;
+  stdout) echo "usage: abproof" ;;
+esac
+echo "unknown subcommand '$1'" >&2
+[ "$MODE" = zero ] || exit 64

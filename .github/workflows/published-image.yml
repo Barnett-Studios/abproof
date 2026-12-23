@@ -1,0 +1,35 @@
+name: Published image
+
+# Runs the image a user pulls, not one built here. The release calls it; it can also be started by
+# hand for any tag.
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Image tag, for example 0.4.3
+        type: string
+        default: latest
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: smoke (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - name: Run the published image
+        env:
+          TAG: ${{ inputs.tag }}
+        run: ci/smoke-image.sh "ghcr.io/barnett-studios/abproof:${TAG#v}"
