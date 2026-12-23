@@ -40,6 +40,9 @@ metrics:   {node_pass_rate: gated}
 tolerance: {node_pass_rate: 0.0}
 ```
 
+Six tasks is the smallest battery that can fail the gate, and only if all six differ between the arms.
+Use more in a real experiment ([why](#underpowered-is-not-a-pass)).
+
 ```console
 $ export ABPROOF_CORPUS=/path/to/corpus/red-baseline
 $ abproof run experiment.yaml --dry-run
