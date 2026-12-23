@@ -779,22 +779,20 @@ mod tests {
         assert!((b.gated["node_pass_rate"] - 0.70).abs() < 1e-12);
     }
 
-    // ── one corpus, both statistics twins (dotclaude#56 / #60) ────────────────
+    // ── one corpus, both statistics twins ─────────────────────────────────────
 
     /// Loads the shared power-guard corpus both statistics twins are judged by.
     ///
     /// `tests/power-guard/vectors.json` is a **byte-identical** copy of the family's
-    /// canonical corpus (`conformance/corpus/power-guard/vectors.json` in the consumer
-    /// repo). The consumer's `verify-twin-lockstep.py` diffs this copy against the
-    /// canonical one, so weakening a vector here cannot be a quiet local decision —
-    /// exactly the arrangement `tests/id-guard/vectors.json` already has for node ids.
+    /// canonical corpus. The consumer's CI diffs this copy against the canonical one, so
+    /// weakening a vector here cannot be a quiet local decision — exactly the arrangement `tests/id-guard/vectors.json` already has for node ids.
     ///
-    /// This matters more for the statistics than for the ids. `dotclaude measure run`
+    /// This matters more for the statistics than for the ids. `conductr measure run`
     /// invokes abproof as a ghcr bridge image and **fails open to its linked in-tree twin**
     /// (ADR-0055), so if the two implementations drift the fallback silently applies
     /// different verdict semantics from the container — on the guard whose job is refusing
     /// to report a battery as PASS when it could not have failed. That path is not
-    /// hypothetical: dotclaude#34 ran on it (`transport=fallback reason=exit-125`).
+    /// hypothetical: it has served a real run.
     fn power_guard_corpus() -> serde_json::Value {
         let path = concat!(
             env!("CARGO_MANIFEST_DIR"),

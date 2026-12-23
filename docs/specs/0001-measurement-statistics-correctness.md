@@ -67,7 +67,7 @@ series decide one gate. When the committed baseline drifts from the in-run basel
 
 ## Non-goals
 
-- The in-tree `dotclaude-measure` twin (dotclaude#25 makes it a re-export) — untouched here.
+- The consumer harness's in-tree twin — untouched here.
 - The minimum-power floor (abproof#3), the roadmap "measure the swap" work (abproof#5).
 - Replacing the bootstrap CI or Cohen's d_z machinery (correct as-is).
 

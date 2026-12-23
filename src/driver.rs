@@ -139,14 +139,13 @@ pub enum DriverError {
 /// paper over.
 ///
 /// Charset matches the producer's `id` rule (ADR-0056 rule 1) so the twins agree on
-/// what a legal id is, and the wording matches `dotclaude-measure`'s `temp_node_path`
-/// so rule 6's lockstep claim holds in fact.
+/// what a legal id is, and the wording matches the consumer twin's so rule 6's lockstep
+/// claim holds in fact.
 ///
 /// This implements the documented pattern in full — first character alphanumeric,
 /// `[A-Za-z0-9._-]` after it, at most `ID_MAX_LEN` characters. The consumer twin's code
 /// implemented neither clause (it rejected only a leading `.`, so `-rf` passed, and no
-/// twin enforced the length), which is the drift filed as dotclaude#47 and fixed there in
-/// lockstep with this. Both sides are now judged against the same corpus —
+/// twin enforced the length); both were fixed in lockstep. Both sides are now judged against the same corpus —
 /// `tests/id-guard/vectors.json` here, byte-identical upstream — so the next divergence
 /// fails a test instead of waiting for a port to notice it.
 ///
@@ -852,7 +851,7 @@ mod tests {
     // ── RC-1 / ADR-0056 rule 7: corpus-authored node.id must not steer the temp path ──
     //
     // `node.id` reaches a filesystem sink straight from corpus `meta.yaml`. The twin in
-    // `dotclaude-measure` carries the identical guard; these assertions mirror its
+    // the consumer harness carries the identical guard; these assertions mirror its
     // coverage and extend it, because the two crates must refuse the same inputs
     // (rule 6) — one refusing and the other rewriting is exactly the drift the lockstep
     // rule exists to prevent.
@@ -929,12 +928,11 @@ mod tests {
         );
     }
 
-    /// One corpus, every guard (dotclaude#48).
+    /// One corpus, every guard.
     ///
     /// `tests/id-guard/vectors.json` is a **byte-identical** copy of the family's canonical
-    /// corpus (`conformance/corpus/id-guard/vectors.json` in the consumer repo, where the
-    /// Rust and Python twins run the same file). The consumer's CI diffs this copy against
-    /// the canonical one, so weakening a vector here cannot be a quiet local decision — and
+    /// corpus, which the consumer harness's own twins run too. The consumer's CI diffs this
+    /// copy against the canonical one, so weakening a vector here cannot be a quiet local decision — and
     /// a guard that is stricter or laxer than its sibling fails a test rather than a review,
     /// which is how the leading-`-` drift went unnoticed until it was ported.
     ///
