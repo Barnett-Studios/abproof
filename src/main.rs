@@ -17,7 +17,7 @@ fn main() {
     let args: Vec<String> = std::env::args().collect();
 
     match args.get(1).map(String::as_str) {
-        // `run-json`: the ADR-0052 response-envelope surface consumed by `dotclaude measure`
+        // `run-json`: the ADR-0052 response-envelope surface consumed by `conductr measure`
         // via ComponentInvoker. Reads a request envelope on stdin, runs (or projects) the
         // experiment, writes a `{schema_version, status, body}` envelope on stdout, exits 0 —
         // the decision (and any abort) is carried in the envelope, never the exit code.

@@ -31,7 +31,7 @@ copy. A guard that is stricter or laxer than its sibling fails a test rather tha
 The **statistics** twins are shared the same way, and for a sharper reason.
 `tests/power-guard/vectors.json` is a byte-identical copy of the canonical
 `(n_discordant, alpha) → verdict` corpus; both this crate's minimum-power guard and the
-consumer's in-tree twin are judged against it. `dotclaude measure run` invokes abproof as a
+consumer's in-tree twin are judged against it. `conductr measure run` invokes abproof as a
 container and **fails open to that in-tree twin** (ADR-0055), so two implementations that
 disagree mean the fallback silently applies different verdict semantics from the container
 — on the guard whose whole job is refusing to call an unfailable battery a PASS. That path
@@ -75,7 +75,7 @@ each falling back to a walk-up from the CWD so it works inside a checkout withou
 abproof run-json
 ```
 
-The surface `dotclaude measure` consumes via `ComponentInvoker` (ADR-0055). A JSON request on
+The surface `conductr measure` consumes via `ComponentInvoker` (ADR-0055). A JSON request on
 **stdin** — `{manifest_yaml, baseline_json?, dry_run?, confirm?, max_cost?, max_calls?}` — and a
 `{schema_version, status, body}` envelope on **stdout**.
 
