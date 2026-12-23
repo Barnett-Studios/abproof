@@ -60,8 +60,8 @@ dry-run projection:
 ## Install
 
 ```sh
-brew tap Barnett-Studios/tap && brew install abproof   # macOS/Linux
-cargo install abproof                                   # any platform
+brew install Barnett-Studios/tap/abproof   # macOS/Linux
+cargo install abproof                      # any platform
 docker run --rm -v "$PWD:/repo" -v "/path/to/corpus/red-baseline:/corpus:ro" \
   -e ABPROOF_CORPUS=/corpus ghcr.io/barnett-studios/abproof run experiment.yaml --dry-run
 ```
