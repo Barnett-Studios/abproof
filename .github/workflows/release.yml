@@ -124,6 +124,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write   # create the GitHub Release
+      id-token: write   # cosign keyless signing via GitHub OIDC
     steps:
       - uses: actions/checkout@v4
       # The tag's own content is what ships and what `git show v0.3.0:CHANGELOG.md`
@@ -154,6 +155,16 @@ jobs:
         with:
           path: artifacts
           merge-multiple: true
+      - name: Install cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Checksum and sign the release archives
+        run: |
+          ci/sign-release.sh artifacts \
+            abproof-x86_64-unknown-linux-gnu.tar.gz \
+            abproof-aarch64-unknown-linux-gnu.tar.gz \
+            abproof-x86_64-apple-darwin.tar.gz \
+            abproof-aarch64-apple-darwin.tar.gz \
+            abproof-x86_64-pc-windows-msvc.zip
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
