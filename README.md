@@ -8,22 +8,51 @@
 **Oracle / evidence plane · Stable** — feature-complete; maintenance only. The scope is finished,
 not abandoned. See the [component map](https://github.com/Barnett-Studios) for how this fits the rest.
 
-**Offline A/B change-validation for an agentic coding harness — stat-gated, seed-blocked,
-reusing the executor as the arm.**
+**Offline A/B testing for changes to an agentic coding harness: the same executor runs the same
+tasks with and without your change, and only a statistically significant regression fails.**
 
 abproof answers one question: *did this change to your agent setup actually make it better?* It runs
-the **same executor** twice — baseline vs. treatment — over a corpus of RED-test-gated
-tasks, with seed-blocked pairing, task-typed scoring, and a gate that only fails a run when the
+the **same executor** twice — baseline vs. treatment — over a corpus of tasks that each start
+with a failing (RED) test, pairing the two on the same seeds. It fails a run only when the
 regression is both beyond tolerance and statistically significant (paired Wilcoxon, α = 0.05 by
-default) — not a bare point estimate. A worse-but-noisy result honestly exits PASS rather than
-failing on chance; a run that could not have reached α exits `UNDERPOWERED` rather than borrowing
-that PASS. The node is the unit of replication, so power comes from a **larger battery** — `reps`
-only sharpen each node's rate.
+default), not on a bare point estimate. A worse-but-noisy result exits PASS; a run too small to
+reach α exits [`UNDERPOWERED`](#underpowered-is-not-a-pass) instead.
 
 Unlike a prompt-eval framework, abproof A/Bs the **whole assembly running a real loop**, not a
-single model call — the executor is the arm.
+single model call.
 
 > Part of the Barnett Studios agentic-harness toolkit → cxpak · commitward · **abproof** · …
+
+## What it looks like
+
+A dry run says what an experiment will cost before anything executes. This `experiment.yaml` compares
+a model without and with cxpak (the toolkit's code-context server) on six
+[corpus](https://github.com/Barnett-Studios/corpus) tasks, five reps each:
+
+```yaml
+name: cxpak-context-ab
+reps: 5
+seed_base: 1
+battery: [python-affine-cipher, python-beer-song, python-book-store, python-bottle-song, python-bowling, python-connect]
+baseline:  {loop: execute-node, model: claude-haiku-5-5, context: none,  backend: claude-cli}
+treatment: {loop: execute-node, model: claude-haiku-5-5, context: cxpak, backend: claude-cli}
+metrics:   {node_pass_rate: gated}
+tolerance: {node_pass_rate: 0.0}
+```
+
+```console
+$ export ABPROOF_CORPUS=/path/to/corpus/red-baseline
+$ abproof run experiment.yaml --dry-run
+run: single-backend A/B manifest
+dry-run projection:
+  loop_runs:              60
+  judge_calls:            0
+  est_minutes:            120.0
+  projected_claude_calls: 120
+  baseline:               claude-haiku-5-5 context:none
+  treatment:              claude-haiku-5-5 context:cxpak
+  (cost measured live, bounded by --max-cost if set)
+```
 
 ## Install
 
@@ -49,7 +78,7 @@ abproof run experiment.yaml --dry-run
 abproof run experiment.yaml --confirm --max-cost 5.00 --max-calls 200
 ```
 
-For programmatic consumers, `abproof run-json` speaks the ADR-0052 response envelope: a JSON
+For programmatic consumers, `abproof run-json` speaks a JSON envelope: a
 request on **stdin** (`{manifest_yaml, baseline_json?, dry_run?, confirm?, max_cost?,
 max_calls?}`), a `{schema_version, status, body}` envelope on **stdout**, exit 0 always — the
 verdict, and any abort or setup fault, is carried entirely in the envelope. Mirrors the CLI's three
