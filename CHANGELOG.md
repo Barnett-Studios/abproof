@@ -16,6 +16,13 @@ shipped inside the `v0.3.0` tag. They were always unreleased work, and under car
 rule stated above a breaking change is the minor position, so they belong to 0.4.0 (#23).
 0.3.0 itself has no section here, which is the same policy as every release before it.
 
+## [Unreleased]
+
+### Added
+
+- Each release archive comes with a keyless cosign signature bundle
+  (`<archive>.sigstore.json`), and each release with a `SHA256SUMS` over all archives.
+
 ## [0.4.2] — 2026-10-24
 
 ### Security
