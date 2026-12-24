@@ -16,6 +16,13 @@ shipped inside the `v0.3.0` tag. They were always unreleased work, and under car
 rule stated above a breaking change is the minor position, so they belong to 0.4.0 (#23).
 0.3.0 itself has no section here, which is the same policy as every release before it.
 
+## [0.5.0] — 2026-12-24
+
+### Changed — BREAKING
+
+- `abproof --version` (and `-V`) as the first argument prints `abproof <version>` and exits `0`.
+  Under 0.4.x, `--version` exited `64`.
+
 ## [0.4.3] — 2026-12-23
 
 ### Added
