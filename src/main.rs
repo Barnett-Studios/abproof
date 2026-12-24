@@ -4,14 +4,15 @@
 //! the arm. Fail-loud on infrastructure faults (unknown cost, aborted run) — a
 //! measurement must never present a misleading PASS.
 
-use std::io::Read;
+use std::io::{Read, Write};
 use std::path::PathBuf;
 
 const USAGE: &str = "usage: abproof run <manifest.yaml> \
 [--dry-run | --confirm] [--out <path>] [--max-cost <usd>] [--max-calls <n>]\n\
        abproof run-json   (JSON envelope: request on stdin, response on stdout;\n\
                            exits 0 always — outcome is in the envelope's status;\n\
-                           executes only with confirm:true, else projects)";
+                           executes only with confirm:true, else projects)\n\
+       abproof --version | -V   (print the version)";
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
@@ -27,10 +28,16 @@ fn main() {
         // hostile and, concretely, broke `brew test abproof` — the Homebrew formula this
         // repo generates runs `abproof --help` and asserts success. Same reasoning as the
         // bare invocation below: nobody scripts a help request and reads $? expecting a
-        // gate verdict. `--version` is NOT in here — it is a real query this binary does
-        // not answer, and 64 is the honest reply to that (#23).
+        // gate verdict.
         Some("--help") | Some("-h") => {
             println!("{USAGE}");
+            std::process::exit(0);
+        }
+        Some("--version") | Some("-V") => {
+            let _ = writeln!(
+                std::io::stdout(),
+                concat!("abproof ", env!("CARGO_PKG_VERSION"))
+            );
             std::process::exit(0);
         }
         // A misspelt, renamed, or stale subcommand used to print usage and exit **0** — and

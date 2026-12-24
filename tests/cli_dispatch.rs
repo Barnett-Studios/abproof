@@ -44,7 +44,7 @@ fn stderr(out: &Output) -> String {
 
 #[test]
 fn an_unknown_subcommand_is_a_usage_error_on_stderr() {
-    for bad in ["bogus", "run-experiment", "measure", "--version"] {
+    for bad in ["bogus", "run-experiment", "measure", "--verbose"] {
         let out = run(&[bad]);
         assert_eq!(
             code(&out),
@@ -79,11 +79,6 @@ fn asking_for_help_is_answered_with_help() {
             stdout(&out)
         );
     }
-
-    // `--version` stays a usage error, and that is not an oversight: it is a real query
-    // this binary does not answer. Refusing it is honest; answering a request for HELP
-    // with EX_USAGE is not.
-    assert_eq!(code(&run(&["--version"])), 64);
 }
 
 #[test]

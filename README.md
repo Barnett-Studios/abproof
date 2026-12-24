@@ -118,7 +118,7 @@ judge-calls, minutes, and claude-cli calls before you spend anything.
 
 | Code | Meaning |
 |---|---|
-| `0` | projection/dry-run printed, or the gate PASSED |
+| `0` | projection/dry-run printed, the gate PASSED, or `--help` / `--version` (`-V`) answered |
 | `1` | setup error (bad manifest, missing baseline, unreadable corpus) |
 | `3` | experiment **aborted** — an invalid measurement (local runtime unavailable, cost cap hit mid-battery); never presented as a result |
 | `4` | **UNDERPOWERED** — the battery ran and is internally valid, but `alpha` was unreachable, so it could not have failed its own gate. Not a PASS |
