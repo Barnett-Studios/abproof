@@ -65,6 +65,8 @@ abproof run <manifest.yaml> [--dry-run | --confirm] [--out <path>] [--max-cost <
   not a friendly no-op, because `0` here is a *verdict* — a wrapper invoking a stale or misspelt
   subcommand must not read PASS off a run that never happened. A **bare** `abproof` with no
   arguments keeps the help idiom (usage on stdout, exit `0`); nobody scripts that and reads `$?`.
+- `abproof --version` (or `-V`) as the first argument prints `abproof <version>` on stdout and exits
+  `0`.
 
 Run-time inputs are resolved by env (`ABPROOF_CORPUS`, `ABPROOF_EXECUTE_NODE`, `ABPROOF_RESULTS`),
 each falling back to a walk-up from the CWD so it works inside a checkout without configuration.
